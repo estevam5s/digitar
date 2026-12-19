@@ -38,16 +38,19 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .foco .topo-nav, .foco .topo-conta, .foco .rodape, .foco .barra-config, .foco .marca-texto small { opacity: 0; pointer-events: none; transition: opacity .2s; }
 
 /* barra de configuração do teste */
-.barra-config { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto; }
-.grupo { display: flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 10px; background: var(--painel); }
-.grupo button { padding: 6px 10px; font-size: 13px; color: var(--sub); border-radius: 6px; transition: color .15s; display: inline-flex; align-items: center; gap: 6px; }
+.barra-config { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; margin: 0 auto; padding: 2px 6px; border-radius: 10px; background: var(--painel); }
+.grupo { display: flex; align-items: center; gap: 2px; padding: 4px 6px; border-radius: 10px; background: var(--painel); }
+.barra-config .grupo { background: none; position: relative; }
+.barra-config .grupo + .grupo::before { content: ""; width: 4px; height: 22px; border-radius: 4px; background: var(--fundo); margin: 0 8px 0 2px; }
+.grupo button { padding: 6px 9px; font-size: 12.5px; color: var(--sub); border-radius: 6px; transition: color .15s; display: inline-flex; align-items: center; gap: 6px; }
 .grupo button:hover { color: var(--texto); }
+.grupo button:disabled { opacity: .35; cursor: default; }
 .grupo button[aria-pressed="true"] { color: var(--acento); }
 .grupo svg { width: 14px; height: 14px; }
 
 /* área de digitação */
 .teste { display: flex; flex-direction: column; justify-content: center; gap: 18px; min-height: 0; }
-.status { display: flex; align-items: baseline; justify-content: space-between; min-height: 34px; color: var(--acento); font-size: 26px; }
+.status { display: flex; align-items: baseline; justify-content: space-between; min-height: 34px; color: var(--acento); font-size: 24px; }
 .status .idioma { margin: 0 auto; font-size: 15px; color: var(--sub); display: inline-flex; align-items: center; gap: 8px; }
 .status .idioma:hover { color: var(--texto); }
 .status .ao-vivo { font-variant-numeric: tabular-nums; min-width: 90px; }
@@ -68,6 +71,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .cursor.sublinhado { height: 2.5px; width: .58em; transform: translateY(1em); }
 @keyframes piscar { 50% { opacity: 0; } }
 .fora-de-foco { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; color: var(--texto); backdrop-filter: blur(4px); background: color-mix(in srgb, var(--fundo) 55%, transparent); }
+.fora-de-foco[hidden] { display: none; }
 .entrada-oculta { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
 .acoes { display: flex; justify-content: center; gap: 8px; color: var(--sub); }
 .acoes button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; }
