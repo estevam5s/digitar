@@ -1,0 +1,6 @@
+dados/
+*.db
+*.db-*
+._*
+.DS_Store
+node_modules/
