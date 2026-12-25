@@ -1,50 +1,63 @@
 <div align="center">
 
-<img src="public/icone.svg" alt="Teclado Vivo" width="96" />
+<img src="public/icone.svg" alt="Logo: Teclado Vivo" width="120" />
 
-# Teclado Vivo
+# Teclado Vivo: treino de digitação
 
-**Treino de digitação no navegador: testes por tempo, por palavras, citações, código e modo livre, com ranking e perfil por conta.**
+**Testes por tempo, por palavras, citações, código e modo livre, com ranking e perfil por conta.**
 
-Um servidor Node 24 sem nenhuma dependência externa serve o app estático e uma API pequena para contas, resultados,
-perfil e ranking. Os dados ficam num SQLite embutido (`node:sqlite`) dentro de um volume do contêiner na VPS.
+Um servidor Node 24 sem nenhuma dependência externa serve o aplicativo e uma API pequena para contas, resultados, perfil e ranking. Os dados ficam num SQLite embutido (`node:sqlite`), num volume do contêiner.
 
-[Abrir o Teclado Vivo](https://digitar.estevamsouza.com.br) · [Ranking](https://digitar.estevamsouza.com.br/ranking) · [Sobre](https://digitar.estevamsouza.com.br/sobre)
+🔗 **Produção:** [digitar.estevamsouza.com.br](https://digitar.estevamsouza.com.br) · **Ranking:** [digitar.estevamsouza.com.br/ranking](https://digitar.estevamsouza.com.br/ranking)
 
-![Node.js](https://img.shields.io/badge/Node.js_24-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![SQLite](https://img.shields.io/badge/node:sqlite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript_puro-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Traefik](https://img.shields.io/badge/Traefik-24A1C1?style=flat-square&logo=traefikproxy&logoColor=white)
-![Dependências](https://img.shields.io/badge/dependências_npm-0-111827?style=flat-square)
+> 🤝 **Vai continuar o projeto (você ou outro agente/dev)?** O banco é um arquivo em `/opt/digitar/dados`, na VPS. Copie-o antes de recriar o contêiner e nunca apague o volume.
+
+<br/>
+
+![Node.js 24](https://img.shields.io/badge/Node.js_24-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Traefik](https://img.shields.io/badge/Traefik-24A1C1?style=for-the-badge&logo=traefikproxy&logoColor=white)
 
 </div>
 
-> **Vai continuar o projeto (pessoa ou agente de IA)?** Tudo cabe em três arquivos: `server.mjs` (API e banco),
-> `public/app.js` (o app inteiro) e `public/dados.js` (palavras, citações e trechos de código). Não adicione
-> dependências: a imagem roda somente leitura e o objetivo é continuar sem `npm install`.
+---
+
+## 📑 Sumário
+
+1. [O que é](#-o-que-é)
+2. [É um SaaS ou Micro-SaaS?](#-é-um-saas-ou-micro-saas)
+3. [Em números](#-em-números)
+4. [Como funciona em 30 segundos](#-como-funciona-em-30-segundos)
+5. [Funcionalidades](#-funcionalidades)
+6. [Arquitetura](#-arquitetura)
+7. [Stack](#-stack)
+8. [Estrutura do repositório](#-estrutura-do-repositório)
+9. [Banco de dados](#-banco-de-dados)
+10. [API](#-api)
+11. [Segurança](#-segurança)
+12. [Rodar localmente](#-rodar-localmente)
+13. [Publicar](#-publicar)
+14. [Problemas comuns](#-problemas-comuns)
+15. [Perguntas frequentes](#-perguntas-frequentes)
+16. [Licença](#-licença)
 
 ---
 
-## Sumário
+## 🎯 O que é
 
-1. [Em números](#em-números)
-2. [Como funciona em 30 segundos](#como-funciona-em-30-segundos)
-3. [Funcionalidades](#funcionalidades)
-4. [Arquitetura](#arquitetura)
-5. [Stack](#stack)
-6. [Estrutura do repositório](#estrutura-do-repositório)
-7. [Banco de dados](#banco-de-dados)
-8. [API](#api)
-9. [Segurança](#segurança)
-10. [Rodar localmente](#rodar-localmente)
-11. [Publicar](#publicar)
-12. [Problemas comuns](#problemas-comuns)
-13. [Licença](#licença)
+Teclado Vivo: treino de digitação no navegador com testes por tempo, palavras, citação, código e modo livre, ranking e perfil. Node 24 sem dependências, SQLite embutido e Docker na VPS.
 
 ---
 
-## Em números
+## 🏷 É um SaaS ou Micro-SaaS?
+
+Site aberto e gratuito, com conta opcional para entrar no ranking.
+
+---
+
+## 📊 Em números
 
 | Item | Quantidade |
 |---|---|
@@ -61,7 +74,7 @@ perfil e ranking. Os dados ficam num SQLite embutido (`node:sqlite`) dentro de u
 
 ---
 
-## Como funciona em 30 segundos
+## ⚡ Como funciona em 30 segundos
 
 1. Você abre o site e começa a digitar: o teste parte na primeira tecla.
 2. Ao terminar, o app calcula palavras por minuto (líquidas e brutas), precisão, consistência e os erros por tipo.
@@ -70,7 +83,7 @@ perfil e ranking. Os dados ficam num SQLite embutido (`node:sqlite`) dentro de u
 
 ---
 
-## Funcionalidades
+## 🧩 Funcionalidades
 
 | Recurso | O que faz |
 |---|---|
@@ -88,7 +101,7 @@ perfil e ranking. Os dados ficam num SQLite embutido (`node:sqlite`) dentro de u
 
 ---
 
-## Arquitetura
+## 🧠 Arquitetura
 
 ```
 navegador ──HTTPS──> Traefik (EasyPanel) ──> contêiner digitar (Node 24, somente leitura)
@@ -101,7 +114,7 @@ Rotas do app como `/perfil/<nome>` e `/ranking` caem no `index.html` e o roteame
 
 ---
 
-## Stack
+## 🧱 Stack
 
 | Camada | Tecnologia |
 |---|---|
@@ -112,7 +125,7 @@ Rotas do app como `/perfil/<nome>` e `/ranking` caem no `index.html` e o roteame
 
 ---
 
-## Estrutura do repositório
+## 🧠 Estrutura do repositório
 
 ```
 server.mjs        servidor, API, sessões, limite por IP e cabeçalhos de segurança
@@ -128,7 +141,7 @@ deploy.sh         envia para a VPS e recria o contêiner
 
 ---
 
-## Banco de dados
+## 💾 Banco de dados
 
 | Tabela | Guarda |
 |---|---|
@@ -140,7 +153,7 @@ deploy.sh         envia para a VPS e recria o contêiner
 
 ---
 
-## API
+## 🧭 API
 
 | Método e rota | O que faz |
 |---|---|
@@ -156,7 +169,7 @@ deploy.sh         envia para a VPS e recria o contêiner
 
 ---
 
-## Segurança
+## 🔒 Segurança
 
 - Senhas com `scrypt` e sal aleatório; comparação em tempo constante.
 - Token de sessão aleatório de 32 bytes; no banco fica só o hash. Cookie `HttpOnly; Secure; SameSite=Lax`.
@@ -166,7 +179,7 @@ deploy.sh         envia para a VPS e recria o contêiner
 
 ---
 
-## Rodar localmente
+## 💻 Rodar localmente
 
 ```bash
 DATA_DIR=./dados PORT=3000 node --no-warnings server.mjs
@@ -177,7 +190,7 @@ Precisa do Node 24 (o `node:sqlite` vem embutido). Não há `npm install`.
 
 ---
 
-## Publicar
+## 🚀 Publicar
 
 ```bash
 ./deploy.sh
@@ -189,7 +202,7 @@ são tocados. Voltar: `docker tag digitar:anterior digitar:1` e rodar o mesmo `d
 
 ---
 
-## Problemas comuns
+## 🩹 Problemas comuns
 
 | Sintoma | Causa e solução |
 |---|---|
@@ -200,6 +213,24 @@ são tocados. Voltar: `docker tag digitar:anterior digitar:1` e rodar o mesmo `d
 
 ---
 
-## Licença
+## ❓ Perguntas frequentes
+
+**Preciso de conta para treinar?**
+Não. A conta serve para guardar resultados e aparecer no ranking.
+
+**Por que não há `node_modules`?**
+O servidor usa só o que já vem no Node 24.
+
+---
+
+## 📄 Licença
 
 Software proprietário. Todos os direitos reservados. Uso restrito ao titular do repositório e a quem ele autorizar.
+
+---
+
+<div align="center">
+
+Feito por [Estevam Souza](https://www.estevamsouza.com.br)
+
+</div>
