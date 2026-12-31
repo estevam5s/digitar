@@ -3,6 +3,7 @@
 import http from "node:http";
 import { readFileSync, existsSync, statSync, mkdirSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
+import { gzipSync } from "node:zlib";
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 
@@ -71,7 +72,7 @@ const json = (res, code, body) => { res.writeHead(code, { ...HEADERS, "Content-T
 async function corpo(req, max = 20_000) { let s = ""; for await (const c of req) { s += c; if (s.length > max) throw new Error("grande"); } return s ? JSON.parse(s) : {}; }
 const ipDe = (req) => String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
 
-const MODOS = { tempo: [15, 30, 60, 120], palavras: [10, 25, 50, 100], citacao: [0], codigo: [0], zen: [0], personalizado: [0] };
+const MODOS = { tempo: [15, 30, 60, 120], palavras: [10, 25, 50, 100], citacao: [0], codigo: [0], zen: [0], treino: [0], licao: [1, 2, 3, 4, 5, 6, 7, 8], personalizado: [0] };
 const IDIOMAS = new Set(["pt", "en"]);
 const num = (v, min, max) => { const n = Number(v); if (!Number.isFinite(n) || n < min || n > max) throw new Error("valor fora do intervalo"); return n; };
 
@@ -165,16 +166,21 @@ async function api(req, res, p) {
 /* ------------------------------ estáticos ------------------------------ */
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".json": "application/json", ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8" };
 const cache = new Map();
-function estatico(res, p) {
+function estatico(req, res, p) {
   let f = normalize(join(PUB, p === "/" ? "index.html" : p)); if (!f.startsWith(PUB)) f = join(PUB, "index.html");
   if (!existsSync(f) || statSync(f).isDirectory()) f = join(PUB, "index.html"); // rotas do app (/perfil/x, /ranking) caem no index
   const ext = extname(f); let buf = cache.get(f); if (!buf) { buf = readFileSync(f); if (process.env.NODE_ENV === "production") cache.set(f, buf); }
-  res.writeHead(200, { ...HEADERS, "Content-Type": TIPOS[ext] || "application/octet-stream", "Cache-Control": [".html", ".js", ".css"].includes(ext) ? "no-cache" : "public, max-age=86400" });
-  res.end(buf);
+  // texto vai comprimido: o teclado em 3D cai de 593 KB para 157 KB
+  const zip = /\bgzip\b/.test(req.headers["accept-encoding"] || "") && [".html", ".js", ".css", ".svg"].includes(ext); let corpoFinal = buf;
+  if (zip) { corpoFinal = cache.get(f + "|gz") || gzipSync(buf); if (process.env.NODE_ENV === "production") cache.set(f + "|gz", corpoFinal); }
+  const marca = `"${createHash("sha1").update(buf).digest("base64url").slice(0, 16)}"`; if (req.headers["if-none-match"] === marca) { res.writeHead(304, { ETag: marca }); return res.end(); }
+  res.writeHead(200, { ...HEADERS, ETag: marca, Vary: "Accept-Encoding", ...(zip ? { "Content-Encoding": "gzip" } : {}), "Content-Type": TIPOS[ext] || "application/octet-stream", "Cache-Control": [".html", ".js", ".css"].includes(ext) ? "no-cache" : "public, max-age=86400" });
+  res.end(req.method === "HEAD" ? undefined : corpoFinal);
 }
 
 http.createServer(async (req, res) => {
-  const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  // endereço malformado ("/%") lançava fora do try e derrubava o processo inteiro
+  let p; try { p = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { return json(res, 400, { erro: "endereço inválido" }); }
   try {
     if (p === "/healthz") return json(res, 200, { ok: true });
     if (p.startsWith("/api/")) {
@@ -182,7 +188,7 @@ http.createServer(async (req, res) => {
       return await api(req, res, p);
     }
     if (req.method !== "GET" && req.method !== "HEAD") return json(res, 405, { erro: "método" });
-    return estatico(res, p);
+    return estatico(req, res, p);
   } catch (e) { console.error(e); if (!res.headersSent) json(res, 500, { erro: "erro interno" }); }
 }).listen(PORT, "0.0.0.0", () => console.log(`teclado vivo em :${PORT}`));
 setInterval(() => db.prepare(`delete from sessoes where expira_em < datetime('now')`).run(), 3600_000).unref();

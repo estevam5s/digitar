@@ -1,0 +1,9 @@
+{
+  "name": "teclado-vivo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Teclado Vivo: treino de digitação em português, com teclado em 3D",
+  "scripts": { "montar": "esbuild fonte/teclado3d.js --bundle --minify --format=esm --target=es2022 --outfile=public/teclado3d.js --legal-comments=eof", "teste": "node --test testes/*.test.mjs" },
+  "devDependencies": { "esbuild": "^0.27.0", "three": "^0.188.0" }
+}

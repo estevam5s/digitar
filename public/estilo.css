@@ -182,3 +182,52 @@ tbody tr td:first-child { border-radius: 8px 0 0 8px; } tbody tr td:last-child {
   .barra-config .grupo { flex-wrap: wrap; justify-content: center; max-width: 100%; }
   .barra-config .grupo + .grupo::before { display: none; }
 }
+
+/* teclado em 3D */
+.app { max-width: 1240px; }
+.tec-caixa { position: relative; height: clamp(230px, 37vh, 400px); margin: 4px -10px 0; opacity: 0; animation: tec-entra .7s .05s cubic-bezier(.2,.8,.2,1) forwards; }
+.tec-caixa canvas { display: block; width: 100%; height: 100%; }
+.tec-sem { display: grid; place-items: center; height: auto; padding: 24px; opacity: 1; color: var(--sub); font-size: 13px; animation: none; }
+@keyframes tec-entra { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.tec-barra { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; font-size: 12.5px; color: var(--sub); transition: opacity .2s; }
+.tec-barra button, .tec-barra select { height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.tec-barra select { appearance: none; min-width: 172px; padding: 0 14px; text-align: center; text-align-last: center; background: var(--painel); color: var(--texto); }
+.tec-barra option { background: var(--painel); color: var(--texto); }
+.tec-barra button:hover { color: var(--texto); }
+.tec-barra .tec-seta { width: 34px; padding: 0; display: grid; place-items: center; } .tec-seta svg { width: 15px; height: 15px; }
+.tec-grupo { display: inline-flex; padding-left: 8px; margin-left: 4px; border-left: 1px solid var(--sub2); }
+.tec-grupo button[aria-pressed="true"] { color: var(--acento); }
+.tec-mostrar { background: var(--painel) !important; }
+.tec-dedos, .tec-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 10px 0 0; font-size: 12px; color: var(--sub); }
+.tec-legenda { margin: 0 0 10px; }
+.tec-dedos span, .tec-legenda span { display: inline-flex; align-items: center; gap: 7px; } .tec-dedos i, .tec-legenda i { width: 10px; height: 10px; border-radius: 3px; }
+.foco #tec-controles { opacity: 0; pointer-events: none; transition: opacity .2s; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cursor.fantasma { background: var(--sub); opacity: .55; transition: left .09s linear, top .09s linear; animation: none; }
+.cursor.fantasma[hidden] { display: none; }
+.travou { animation: travou .16s linear; } @keyframes travou { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.status .direita { text-align: right; font-size: 15px; }
+.recado { margin: 0; font-size: 13.5px; line-height: 1.9; color: var(--sub); } .recado b { color: var(--texto); font-weight: 500; margin-right: 6px; }
+.recado button { margin-left: 8px; color: var(--acento); text-decoration: underline; text-underline-offset: 4px; min-height: 28px; } .centro-texto { text-align: center; }
+.recado kbd, td kbd { font-size: 13px; background: var(--sub2); color: var(--texto); }
+.res-secundario small { font-size: 13px; color: var(--texto); }
+.titulo { margin: 0; font-size: 24px; font-weight: 500; } .sub { margin: 8px 0 0; color: var(--sub); font-size: 14px; line-height: 1.7; } .h2 { margin: 0 0 14px; font-size: 16px; font-weight: 500; }
+.licoes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.licoes button { width: 100%; height: 100%; display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 20px; border-radius: 14px; background: var(--painel); text-align: left; transition: transform .2s; } .licoes button:hover { transform: translateY(-2px); }
+.licao-n { font-family: "Space Grotesk", sans-serif; font-size: 40px; font-weight: 700; line-height: 1; color: var(--acento); }
+.licao-t b { font-weight: 500; font-size: 16px; } .licoes small { display: block; margin-top: 4px; color: var(--sub); font-size: 12.5px; line-height: 1.6; } .licao-p { text-align: right; } .licao-p b { font-weight: 500; font-size: 20px; } .licao-p .feita { color: var(--acento); }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .numeros .cartao { padding: 20px; display: flex; flex-direction: column; gap: 8px; } .numeros b { font-weight: 500; font-size: 26px; color: var(--acento); } .numeros small { color: var(--sub); font-size: 12.5px; } .numeros .nivel-barra { flex: none; }
+.quadro { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: 4px; max-width: 420px; } .quadro i { aspect-ratio: 1; border-radius: 3px; background: var(--sub2); }
+.quadro i[data-n="1"] { background: color-mix(in srgb, var(--acento) 35%, var(--sub2)); } .quadro i[data-n="2"] { background: color-mix(in srgb, var(--acento) 58%, var(--sub2)); } .quadro i[data-n="3"] { background: color-mix(in srgb, var(--acento) 80%, var(--sub2)); } .quadro i[data-n="4"] { background: var(--acento); }
+@media (max-width: 860px) {
+  .tec-caixa { height: clamp(150px, 46vw, 300px); } .licoes, .numeros { grid-template-columns: minmax(0, 1fr); } .numeros { grid-template-columns: 1fr 1fr; }
+  .tec-grupo { border: 0; padding: 0; margin: 0; } .cartao { padding: 18px 16px; } .cartao:has(table) { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .tec-caixa { opacity: 1; } }
+.barra-config button { padding-left: 8px; padding-right: 8px; }
+@media (max-width: 860px) {
+  .rodape-linha, .rodape-links { flex-wrap: wrap; justify-content: center; } .rodape-tema { white-space: nowrap; }
+  .topo-nav { gap: 0; order: 3; width: 100%; justify-content: space-between; } .topo .voltar-site { margin-left: auto; }
+  .palavras-caixa { margin-bottom: 0; } .rodape .atalhos { display: none; }
+}
+.ajuste { grid-template-columns: minmax(200px, 1fr) minmax(0, auto); } @media (max-width: 860px) { .ajuste { grid-template-columns: minmax(0, 1fr); } }
